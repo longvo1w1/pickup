@@ -5,12 +5,16 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Registration } from "@/models/Registration";
 import { Session } from "@/models/Session";
 import { Venue } from "@/models/Venue";
+import { AppShell } from "@/components/AppShell";
 import { FeeSummary } from "@/components/FeeSummary";
 import { ManagerNav } from "@/components/ManagerNav";
+import { PageHeader } from "@/components/PageHeader";
 import { PlayerList } from "@/components/PlayerList";
+import { SectionCard } from "@/components/SectionCard";
 import { SessionForm } from "@/components/SessionForm";
 import { StatusBadge } from "@/components/StatusBadge";
 import { roundUpToNearestThousand, serializeDoc } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -47,30 +51,28 @@ export default async function ManagerSessionPage({ params }: { params: Promise<{
   return (
     <>
       <ManagerNav />
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <div>
-            <Link href="/manager/dashboard" className="text-sm font-semibold text-muted">
-              Back to dashboard
-            </Link>
-            <div className="mt-3 flex items-center gap-3">
-              <h1 className="text-4xl font-black">{session.title}</h1>
+      <AppShell className="py-8">
+        <Link href="/manager/dashboard" className="mb-5 inline-flex text-sm font-bold text-muted transition hover:text-mint">
+          {t("common.backToDashboard")}
+        </Link>
+        <PageHeader
+          title={session.title}
+          action={
+            <div className="flex gap-2">
               <StatusBadge status={session.status} />
+              <form action={lockCurrentSession}>
+                <button className="btn-secondary" type="submit">
+                  {t("manager.lock")}
+                </button>
+              </form>
+              <form action={completeCurrentSession}>
+                <button className="btn-primary" type="submit">
+                  {t("manager.complete")}
+                </button>
+              </form>
             </div>
-          </div>
-          <div className="flex gap-2">
-            <form action={lockCurrentSession}>
-              <button className="btn-secondary" type="submit">
-                Lock
-              </button>
-            </form>
-            <form action={completeCurrentSession}>
-              <button className="btn-primary" type="submit">
-                Complete
-              </button>
-            </form>
-          </div>
-        </div>
+          }
+        />
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <section className="space-y-5">
@@ -83,12 +85,11 @@ export default async function ManagerSessionPage({ params }: { params: Promise<{
               }}
             />
           </section>
-          <section>
-            <h2 className="mb-4 text-2xl font-black">Registrations</h2>
+          <SectionCard title={t("common.registrations")} bodyClassName="space-y-5">
             <PlayerList players={players} sessionId={id} />
-          </section>
+          </SectionCard>
         </div>
-      </main>
+      </AppShell>
     </>
   );
 }

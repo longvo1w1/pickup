@@ -1,6 +1,6 @@
 import { saveSession } from "@/lib/actions";
+import { sportLabel, sportOptions, statusLabel, t } from "@/lib/i18n";
 
-const sports = ["Badminton", "Football", "Basketball", "Tennis", "Pickleball", "Volleyball"];
 const statuses = ["open", "full", "closed", "completed"];
 
 type Venue = { _id: string; name: string; sportType: string; defaultPrice: number };
@@ -25,30 +25,30 @@ function dateInput(value?: string | Date) {
 
 export function SessionForm({ venues, session }: { venues: Venue[]; session?: Session }) {
   return (
-    <form action={saveSession} className="surface space-y-4 p-5">
+    <form action={saveSession} className="surface space-y-5 p-5 sm:p-6">
       <input type="hidden" name="id" value={session?._id ?? ""} />
       <div>
         <label className="label" htmlFor="title">
-          Title
+          {t("forms.title")}
         </label>
         <input className="field" id="title" name="title" defaultValue={session?.title} required />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="sportType">
-            Sport
+            {t("common.sport")}
           </label>
           <select className="field" id="sportType" name="sportType" defaultValue={session?.sportType ?? "Badminton"}>
-            {sports.map((sport) => (
+            {sportOptions.map((sport) => (
               <option key={sport} value={sport}>
-                {sport}
+                {sportLabel(sport)}
               </option>
             ))}
           </select>
         </div>
         <div>
           <label className="label" htmlFor="venueId">
-            Venue
+            {t("common.venue")}
           </label>
           <select className="field" id="venueId" name="venueId" defaultValue={session?.venueId ?? venues[0]?._id} required>
             {venues.map((venue) => (
@@ -62,19 +62,19 @@ export function SessionForm({ venues, session }: { venues: Venue[]; session?: Se
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className="label" htmlFor="date">
-            Date
+            {t("common.date")}
           </label>
           <input className="field" id="date" name="date" type="date" defaultValue={dateInput(session?.date)} required />
         </div>
         <div>
           <label className="label" htmlFor="startTime">
-            Start
+            {t("common.start")}
           </label>
           <input className="field" id="startTime" name="startTime" type="time" defaultValue={session?.startTime ?? "19:00"} required />
         </div>
         <div>
           <label className="label" htmlFor="endTime">
-            End
+            {t("common.end")}
           </label>
           <input className="field" id="endTime" name="endTime" type="time" defaultValue={session?.endTime ?? "21:00"} required />
         </div>
@@ -82,24 +82,24 @@ export function SessionForm({ venues, session }: { venues: Venue[]; session?: Se
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className="label" htmlFor="maxPlayers">
-            Max players
+            {t("forms.maxPlayers")}
           </label>
           <input className="field" id="maxPlayers" name="maxPlayers" type="number" min="1" defaultValue={session?.maxPlayers ?? 8} required />
         </div>
         <div>
           <label className="label" htmlFor="courtFee">
-            Court fee
+            {t("forms.courtFee")}
           </label>
           <input className="field" id="courtFee" name="courtFee" type="number" min="0" step="1000" defaultValue={session?.courtFee ?? 0} />
         </div>
         <div>
           <label className="label" htmlFor="status">
-            Status
+            {t("common.status")}
           </label>
           <select className="field" id="status" name="status" defaultValue={session?.status ?? "open"}>
             {statuses.map((status) => (
               <option key={status} value={status}>
-                {status}
+                {statusLabel(status as any)}
               </option>
             ))}
           </select>
@@ -107,12 +107,12 @@ export function SessionForm({ venues, session }: { venues: Venue[]; session?: Se
       </div>
       <div>
         <label className="label" htmlFor="notes">
-          Notes
+          {t("common.notes")}
         </label>
         <textarea className="field min-h-24" id="notes" name="notes" defaultValue={session?.notes} />
       </div>
-      <button className="btn-primary w-full" type="submit" disabled={venues.length === 0}>
-        Save session
+      <button className="btn-primary w-full sm:w-auto" type="submit" disabled={venues.length === 0}>
+        {t("forms.saveSession")}
       </button>
     </form>
   );

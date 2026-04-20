@@ -4,7 +4,11 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Registration } from "@/models/Registration";
 import { Session } from "@/models/Session";
 import { SessionCard } from "@/components/SessionCard";
+import { AppShell } from "@/components/AppShell";
+import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { serializeDoc } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -34,28 +38,29 @@ export default async function HomePage() {
   const sessions = await getUpcomingSessions();
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:pt-10">
-      <header className="mb-8 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-bold uppercase text-mint">Pickup</p>
-          <h1 className="mt-2 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">
-            Join the next game without Messenger chaos.
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-            Register, see your spot, and know the estimated court fee before game day.
-          </p>
-        </div>
-        <Link className="btn-secondary hidden sm:inline-flex" href="/manager/dashboard">
-          Manager
-        </Link>
-      </header>
+    <AppShell>
+      <PageHeader
+        eyebrow={t("home.eyebrow")}
+        title={t("home.headline")}
+        description={t("home.subhead")}
+        action={
+          <Link className="btn-secondary hidden sm:inline-flex" href="/manager/dashboard">
+            {t("common.manager")}
+          </Link>
+        }
+      />
 
       {sessions.length === 0 ? (
-        <section className="surface p-8 text-center">
-          <CalendarPlus className="mx-auto text-mint" size={36} />
-          <h2 className="mt-4 text-2xl font-bold">No upcoming sessions</h2>
-          <p className="mt-2 text-muted">Check back when your manager opens the next game.</p>
-        </section>
+        <EmptyState
+          icon={CalendarPlus}
+          title={t("home.emptyTitle")}
+          description={t("home.emptyText")}
+          action={
+            <Link className="btn-secondary" href="/manager/dashboard">
+              {t("common.manager")}
+            </Link>
+          }
+        />
       ) : (
         <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {sessions.map((session: any) => (
@@ -64,9 +69,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Link className="btn-primary fixed bottom-4 left-4 right-4 sm:hidden" href="/manager/dashboard">
-        Manager area
-      </Link>
-    </main>
+      <div className="mobile-action">
+        <Link className="btn-primary w-full" href="/manager/dashboard">
+          {t("common.managerArea")}
+        </Link>
+      </div>
+    </AppShell>
   );
 }

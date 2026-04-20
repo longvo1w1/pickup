@@ -1,4 +1,5 @@
 import { formatMoney } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export function FeeSummary({
   courtFee,
@@ -10,18 +11,18 @@ export function FeeSummary({
   amountDue: number;
 }) {
   return (
-    <div className="surface grid grid-cols-3 gap-2 p-4 text-center">
-      <div>
-        <p className="text-xs text-muted">Court fee</p>
-        <p className="mt-1 font-bold">{formatMoney(courtFee)}</p>
+    <div className="surface grid grid-cols-3 gap-2 p-2 text-center">
+      <div className="rounded-lg bg-paper/80 p-3">
+        <p className="text-xs font-bold text-muted">{t("fee.courtFee")}</p>
+        <p className="mt-1 text-sm font-black sm:text-base">{formatMoney(courtFee)}</p>
       </div>
-      <div>
-        <p className="text-xs text-muted">Confirmed</p>
-        <p className="mt-1 font-bold">{confirmedCount}</p>
+      <div className="rounded-lg bg-paper/80 p-3">
+        <p className="text-xs font-bold text-muted">{t("fee.confirmed")}</p>
+        <p className="mt-1 text-sm font-black sm:text-base">{confirmedCount}</p>
       </div>
-      <div>
-        <p className="text-xs text-muted">Each pays</p>
-        <p className="mt-1 font-bold text-mint">{formatMoney(amountDue)}</p>
+      <div className="rounded-lg bg-mint/10 p-3">
+        <p className="text-xs font-bold text-mint">{t("fee.eachPays")}</p>
+        <p className="mt-1 text-sm font-black text-mint sm:text-base">{formatMoney(amountDue)}</p>
       </div>
     </div>
   );

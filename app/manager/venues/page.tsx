@@ -1,9 +1,13 @@
 import { requireManager } from "@/lib/actions";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Venue } from "@/models/Venue";
+import { AppShell } from "@/components/AppShell";
 import { ManagerNav } from "@/components/ManagerNav";
+import { PageHeader } from "@/components/PageHeader";
+import { SectionCard } from "@/components/SectionCard";
 import { VenueForm } from "@/components/VenueForm";
 import { formatMoney, serializeDoc } from "@/lib/utils";
+import { sportLabel, t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -15,37 +19,34 @@ export default async function ManagerVenuesPage() {
   return (
     <>
       <ManagerNav />
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        <div className="mb-6">
-          <p className="text-sm font-bold uppercase text-mint">Venues</p>
-          <h1 className="mt-2 text-4xl font-black">Courts and places</h1>
-        </div>
+      <AppShell className="py-8">
+        <PageHeader eyebrow={t("manager.venues")} title={t("manager.manageVenues")} />
         <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <section>
-            <h2 className="mb-4 text-2xl font-black">Add venue</h2>
-            <VenueForm />
-          </section>
-          <section>
-            <h2 className="mb-4 text-2xl font-black">Saved venues</h2>
+          <SectionCard title={t("manager.addVenue")} bodyClassName="p-0">
+            <VenueForm embedded />
+          </SectionCard>
+          <SectionCard title={t("manager.savedVenues")} bodyClassName="space-y-4">
             <div className="space-y-4">
               {venues.map((venue: any) => (
-                <div key={venue._id} className="surface p-5">
+                <div key={venue._id} className="rounded-lg border border-line bg-paper/65 p-4">
                   <div className="mb-4 flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-bold">{venue.name}</p>
+                      <p className="font-black">{venue.name}</p>
                       <p className="text-sm text-muted">{venue.address}</p>
                     </div>
-                    <p className="rounded-full bg-paper px-3 py-1 text-xs font-bold">{venue.sportType}</p>
+                    <p className="rounded-full bg-paper px-3 py-1 text-xs font-bold">{sportLabel(venue.sportType)}</p>
                   </div>
-                  <p className="mb-4 text-sm font-semibold text-muted">Default: {formatMoney(venue.defaultPrice)}</p>
-                  <VenueForm venue={venue} />
+                  <p className="mb-4 text-sm font-semibold text-muted">
+                    {t("common.defaultPrice")}: {formatMoney(venue.defaultPrice)}
+                  </p>
+                  <VenueForm venue={venue} embedded />
                 </div>
               ))}
-              {venues.length === 0 ? <div className="surface p-6 text-center text-sm text-muted">No venues yet.</div> : null}
+              {venues.length === 0 ? <div className="surface p-6 text-center text-sm text-muted">{t("manager.noVenues")}</div> : null}
             </div>
-          </section>
+          </SectionCard>
         </div>
-      </main>
+      </AppShell>
     </>
   );
 }

@@ -8,17 +8,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111412",
-        muted: "#66716c",
-        line: "#dfe7e1",
-        paper: "#fbfcf9",
-        mint: "#13a673",
-        coral: "#f2695c",
-        gold: "#d4a017"
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
+        line: "rgb(var(--color-line) / <alpha-value>)",
+        paper: "rgb(var(--color-paper) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        mint: "rgb(var(--color-mint) / <alpha-value>)",
+        coral: "rgb(var(--color-coral) / <alpha-value>)",
+        gold: "rgb(var(--color-gold) / <alpha-value>)"
       },
       boxShadow: {
-        soft: "0 20px 60px rgba(21, 38, 30, 0.10)",
-        card: "0 12px 34px rgba(21, 38, 30, 0.08)"
+        soft: "var(--shadow-soft)",
+        card: "var(--shadow-card)",
+        lift: "var(--shadow-lift)"
       }
     }
   },

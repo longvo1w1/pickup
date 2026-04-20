@@ -6,9 +6,13 @@ import { Registration } from "@/models/Registration";
 import { Session } from "@/models/Session";
 import { Venue } from "@/models/Venue";
 import { DashboardStatCard } from "@/components/DashboardStatCard";
+import { AppShell } from "@/components/AppShell";
 import { ManagerNav } from "@/components/ManagerNav";
 import { ManagerSessionTable } from "@/components/ManagerSessionTable";
+import { PageHeader } from "@/components/PageHeader";
+import { SectionCard } from "@/components/SectionCard";
 import { formatMoney, serializeDoc } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -57,26 +61,28 @@ export default async function ManagerDashboardPage() {
   return (
     <>
       <ManagerNav />
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-sm font-bold uppercase text-mint">Dashboard</p>
-            <h1 className="mt-2 text-4xl font-black">Sessions and payments</h1>
-          </div>
-          <Link href="/manager/sessions/new" className="btn-primary">
-            New session
-          </Link>
-        </div>
+      <AppShell className="py-8">
+        <PageHeader
+          eyebrow={t("manager.dashboard")}
+          title={t("manager.dashboardTitle")}
+          action={
+            <Link href="/manager/sessions/new" className="btn-primary">
+              {t("manager.newSession")}
+            </Link>
+          }
+        />
 
         <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <DashboardStatCard label="Upcoming sessions" value={data.sessions.length} icon={CalendarDays} />
-          <DashboardStatCard label="Confirmed players" value={data.confirmedCount} icon={Users} />
-          <DashboardStatCard label="Venues" value={data.venueCount} icon={Volleyball} />
-          <DashboardStatCard label="Unpaid amount" value={formatMoney(data.unpaidAmount)} icon={CircleDollarSign} />
+          <DashboardStatCard label={t("manager.upcomingSessions")} value={data.sessions.length} icon={CalendarDays} />
+          <DashboardStatCard label={t("manager.confirmedPlayers")} value={data.confirmedCount} icon={Users} />
+          <DashboardStatCard label={t("manager.venues")} value={data.venueCount} icon={Volleyball} />
+          <DashboardStatCard label={t("manager.unpaidAmount")} value={formatMoney(data.unpaidAmount)} icon={CircleDollarSign} />
         </section>
 
-        <ManagerSessionTable sessions={data.sessions} />
-      </main>
+        <SectionCard title={t("manager.upcomingSessions")} bodyClassName="p-0">
+          <ManagerSessionTable sessions={data.sessions} />
+        </SectionCard>
+      </AppShell>
     </>
   );
 }

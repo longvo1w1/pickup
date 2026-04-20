@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Registration } from "@/models/Registration";
 import { Session } from "@/models/Session";
 import { serializeDoc } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
     .lean();
 
   if (!session) {
-    return NextResponse.json({ error: "Session not found" }, { status: 404 });
+    return NextResponse.json({ error: t("api.sessionNotFound") }, { status: 404 });
   }
 
   return NextResponse.json({ session: serializeDoc(session), registrations: serializeDoc(registrations) });

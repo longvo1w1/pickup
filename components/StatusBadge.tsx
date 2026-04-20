@@ -1,5 +1,6 @@
 import type { SessionStatus } from "@/types/domain";
 import { cn } from "@/lib/utils";
+import { statusLabel } from "@/lib/i18n";
 
 const styles: Record<SessionStatus | "confirmed" | "waiting" | "cancelled" | "paid" | "unpaid", string> = {
   open: "bg-mint/10 text-mint border-mint/20",
@@ -17,12 +18,12 @@ export function StatusBadge({ status, className }: { status: keyof typeof styles
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold capitalize",
+        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-black shadow-sm",
         styles[status],
         className
       )}
     >
-      {status}
+      {statusLabel(status)}
     </span>
   );
 }

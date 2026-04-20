@@ -1,30 +1,30 @@
-# Pickup Sports Manager
+# Quản Lý Pickup Sports
 
-Mobile-first pickup sports registration and court-fee management built with Next.js App Router, TypeScript, Tailwind CSS, MongoDB Atlas, and Mongoose.
+Ứng dụng mobile-first để đăng ký buổi chơi thể thao phong trào, quản lý danh sách người chơi và tự động chia tiền sân. Dự án dùng Next.js App Router, TypeScript, Tailwind CSS, MongoDB Atlas và Mongoose.
 
-## Setup
+## Cài Đặt
 
-1. Install dependencies:
+1. Cài dependencies:
 
 ```bash
 npm install
 ```
 
-2. Create `.env.local` from `.env.example` and set `MONGODB_URI`.
+2. Tạo `.env.local` từ `.env.example` và cấu hình `MONGODB_URI`.
 
-3. Seed sample data:
+3. Tạo dữ liệu mẫu:
 
 ```bash
 npm run seed
 ```
 
-4. Start the app:
+4. Chạy app:
 
 ```bash
 npm run dev
 ```
 
-Manager login after seeding:
+Tài khoản quản lý sau khi seed:
 
 ```text
 manager@pickup.local
@@ -33,17 +33,17 @@ pickup123
 
 ## Routes
 
-- `/` upcoming sessions
-- `/sessions/[id]` session detail and player registration
-- `/manager/dashboard` manager dashboard
-- `/manager/sessions/new` create session
-- `/manager/sessions/[id]` edit session, manage players and payments
-- `/manager/venues` venue management
+- `/` danh sách buổi chơi sắp tới
+- `/sessions/[id]` chi tiết buổi chơi và đăng ký người chơi
+- `/manager/dashboard` bảng điều khiển quản lý
+- `/manager/sessions/new` tạo buổi chơi
+- `/manager/sessions/[id]` sửa buổi chơi, quản lý người chơi và thanh toán
+- `/manager/venues` quản lý sân
 
-## Business Rules
+## Quy Tắc Nghiệp Vụ
 
-- Players are confirmed until `maxPlayers` is reached.
-- Extra registrations go to the waiting list.
-- When a confirmed player cancels, the first waiting player is promoted.
-- Confirmed players split `courtFee`.
-- `amountDue` rounds up to the nearest 1000 VND.
+- Người chơi được xác nhận cho đến khi đạt `maxPlayers`.
+- Người đăng ký sau khi đủ chỗ sẽ vào danh sách chờ.
+- Khi một người đã xác nhận hủy, người đầu tiên trong danh sách chờ được đẩy lên xác nhận.
+- Người đã xác nhận cùng chia `courtFee`.
+- `amountDue` được làm tròn lên 1000 VND gần nhất.

@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-
+import "dotenv/config";
+import { t } from "@/lib/i18n";
 type CachedConnection = {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
@@ -17,7 +18,7 @@ export async function connectToDatabase() {
 
   const MONGODB_URI = process.env.MONGODB_URI;
   if (!MONGODB_URI) {
-    throw new Error("MONGODB_URI is not set. Copy .env.example to .env.local and add your MongoDB Atlas URI.");
+    throw new Error(t("database.missingUri"));
   }
 
   cached.promise ??= mongoose.connect(MONGODB_URI, {

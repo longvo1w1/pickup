@@ -1,4 +1,4 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
 import { syncSessionFinance } from "@/lib/business";
@@ -6,6 +6,10 @@ import { Registration } from "@/models/Registration";
 import { Session } from "@/models/Session";
 import { User } from "@/models/User";
 import { Venue } from "@/models/Venue";
+import { t } from "@/lib/i18n";
+
+dotenv.config({ path: ".env.local" });
+dotenv.config();
 
 function addDays(days: number) {
   const date = new Date();
@@ -26,7 +30,7 @@ async function main() {
 
   const passwordHash = await bcrypt.hash(process.env.MANAGER_PASSWORD ?? "pickup123", 10);
   const manager = await User.create({
-    name: "Pickup Manager",
+    name: "Quản lý Pickup",
     email: process.env.MANAGER_EMAIL ?? "manager@pickup.local",
     passwordHash,
     role: "manager"
@@ -34,20 +38,20 @@ async function main() {
 
   const venues = await Venue.insertMany([
     {
-      name: "Saigon Smash Club",
-      address: "12 Nguyen Van Huong, Thao Dien, Ho Chi Minh City",
+      name: "CLB Cầu Lông Sài Gòn",
+      address: "12 Nguyễn Văn Hưởng, Thảo Điền, Thành phố Hồ Chí Minh",
       sportType: "Badminton",
       defaultPrice: 480000
     },
     {
-      name: "District 7 Arena",
-      address: "88 Nguyen Thi Thap, District 7, Ho Chi Minh City",
+      name: "Sân Quận 7 Arena",
+      address: "88 Nguyễn Thị Thập, Quận 7, Thành phố Hồ Chí Minh",
       sportType: "Football",
       defaultPrice: 900000
     },
     {
-      name: "Riverside Court",
-      address: "5 Ton Duc Thang, District 1, Ho Chi Minh City",
+      name: "Sân Riverside",
+      address: "5 Tôn Đức Thắng, Quận 1, Thành phố Hồ Chí Minh",
       sportType: "Basketball",
       defaultPrice: 650000
     }
@@ -55,7 +59,7 @@ async function main() {
 
   const sessions = await Session.insertMany([
     {
-      title: "Tuesday Badminton",
+      title: "Cầu lông tối thứ Ba",
       sportType: "Badminton",
       date: addDays(2),
       startTime: "19:00",
@@ -65,11 +69,11 @@ async function main() {
       maxPlayers: 8,
       courtFee: 480000,
       status: "open",
-      notes: "Bring your own racket. Shuttle fee is included.",
+      notes: "Mang vợt cá nhân. Tiền cầu đã tính trong tiền sân.",
       createdBy: manager._id
     },
     {
-      title: "Sunday 5v5 Football",
+      title: "Bóng đá 5v5 Chủ nhật",
       sportType: "Football",
       date: addDays(5),
       startTime: "17:30",
@@ -79,11 +83,11 @@ async function main() {
       maxPlayers: 10,
       courtFee: 900000,
       status: "open",
-      notes: "Teams are split at the field.",
+      notes: "Chia đội trực tiếp tại sân.",
       createdBy: manager._id
     },
     {
-      title: "Friday Hoops",
+      title: "Bóng rổ tối thứ Sáu",
       sportType: "Basketball",
       date: addDays(4),
       startTime: "20:00",
@@ -93,7 +97,7 @@ async function main() {
       maxPlayers: 6,
       courtFee: 650000,
       status: "open",
-      notes: "Half-court runs, first six are confirmed.",
+      notes: "Chơi nửa sân, sáu người đầu tiên được xác nhận.",
       createdBy: manager._id
     }
   ]);
@@ -110,8 +114,8 @@ async function main() {
 
   await Promise.all(sessions.map((session) => syncSessionFinance(String(session._id))));
 
-  console.log("Seed complete");
-  console.log(`Manager: ${process.env.MANAGER_EMAIL ?? "manager@pickup.local"} / ${process.env.MANAGER_PASSWORD ?? "pickup123"}`);
+  console.log(t("seed.complete"));
+  console.log(`${t("seed.managerEmail")}: ${process.env.MANAGER_EMAIL ?? "manager@pickup.local"}`);
 }
 
 main()

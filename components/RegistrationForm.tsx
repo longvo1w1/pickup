@@ -1,5 +1,6 @@
 import { cancelRegistration, registerForSession } from "@/lib/actions";
 import { StatusBadge } from "@/components/StatusBadge";
+import { t } from "@/lib/i18n";
 
 type Props = {
   sessionId: string;
@@ -14,18 +15,18 @@ type Props = {
 export function RegistrationForm({ sessionId, player, disabled }: Props) {
   if (player && player.status !== "cancelled") {
     return (
-      <div className="surface space-y-4 p-5">
+      <div className="surface space-y-5 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm text-muted">Your registration</p>
+            <p className="text-sm text-muted">{t("registration.yourRegistration")}</p>
             <h3 className="text-xl font-bold">{player.playerName}</h3>
           </div>
           <StatusBadge status={player.status} />
         </div>
         <form action={cancelRegistration.bind(null, sessionId)}>
           <input type="hidden" name="playerPhone" value={player.playerPhone} />
-          <button className="btn-secondary w-full" type="submit">
-            Cancel registration
+          <button className="btn-danger w-full" type="submit">
+            {t("registration.cancel")}
           </button>
         </form>
       </div>
@@ -33,27 +34,25 @@ export function RegistrationForm({ sessionId, player, disabled }: Props) {
   }
 
   return (
-    <form action={registerForSession.bind(null, sessionId)} className="surface space-y-4 p-5">
+    <form action={registerForSession.bind(null, sessionId)} className="surface space-y-5 p-5 sm:p-6">
       <div>
-        <h3 className="text-xl font-bold">Join this session</h3>
-        <p className="mt-1 text-sm text-muted">
-          Confirmed spots fill first. Extra players move to the waiting list.
-        </p>
+        <h3 className="text-xl font-bold">{t("registration.joinTitle")}</h3>
+        <p className="mt-1 text-sm text-muted">{t("registration.joinText")}</p>
       </div>
       <div>
         <label className="label" htmlFor="playerName">
-          Player name
+          {t("registration.playerName")}
         </label>
-        <input className="field" id="playerName" name="playerName" placeholder="Nguyen An" required />
+        <input className="field" id="playerName" name="playerName" placeholder={t("registration.playerPlaceholder")} required />
       </div>
       <div>
         <label className="label" htmlFor="playerPhone">
-          Phone number
+          {t("common.phone")}
         </label>
-        <input className="field" id="playerPhone" name="playerPhone" placeholder="090..." required />
+        <input className="field" id="playerPhone" name="playerPhone" placeholder={t("registration.phonePlaceholder")} required />
       </div>
       <button className="btn-primary w-full" type="submit" disabled={disabled}>
-        {disabled ? "Session closed" : "Register"}
+        {disabled ? t("registration.closed") : t("registration.submit")}
       </button>
     </form>
   );

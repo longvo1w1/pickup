@@ -2,9 +2,14 @@ import Link from "next/link";
 import { requireManager } from "@/lib/actions";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Venue } from "@/models/Venue";
+import { AppShell } from "@/components/AppShell";
+import { EmptyState } from "@/components/EmptyState";
 import { ManagerNav } from "@/components/ManagerNav";
+import { PageHeader } from "@/components/PageHeader";
 import { SessionForm } from "@/components/SessionForm";
 import { serializeDoc } from "@/lib/utils";
+import { t } from "@/lib/i18n";
+import { MapPin } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -16,24 +21,27 @@ export default async function NewSessionPage() {
   return (
     <>
       <ManagerNav />
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <div className="mb-6">
-          <Link href="/manager/dashboard" className="text-sm font-semibold text-muted">
-            Back to dashboard
+      <AppShell className="max-w-3xl py-8">
+        <div className="mb-5">
+          <Link href="/manager/dashboard" className="text-sm font-bold text-muted transition hover:text-mint">
+            {t("common.backToDashboard")}
           </Link>
-          <h1 className="mt-3 text-4xl font-black">New session</h1>
         </div>
+        <PageHeader title={t("manager.newSession")} />
         {venues.length === 0 ? (
-          <div className="surface p-6 text-center">
-            <p className="font-bold">Add a venue first.</p>
-            <Link className="btn-primary mt-4" href="/manager/venues">
-              Manage venues
-            </Link>
-          </div>
+          <EmptyState
+            icon={MapPin}
+            title={t("manager.addVenueFirst")}
+            action={
+              <Link className="btn-primary" href="/manager/venues">
+                {t("manager.manageVenues")}
+              </Link>
+            }
+          />
         ) : (
           <SessionForm venues={venues} />
         )}
-      </main>
+      </AppShell>
     </>
   );
 }
